@@ -1,0 +1,40 @@
+{
+  "arch": "resnet18_8ch_temporal",
+  "device": "cuda",
+  "oof_pr_auc": 0.2839067036629172,
+  "oof_roc_auc": 0.8383181807891542,
+  "test_pr_auc": 0.31279659432956697,
+  "test_roc_auc": 0.8645333633016805,
+  "folds": [
+    {
+      "fold": 0,
+      "val_pr_auc": 0.28118413111173257,
+      "val_roc_auc": 0.836442015786278,
+      "elapsed_sec": 378.6
+    },
+    {
+      "fold": 1,
+      "val_pr_auc": 0.22201052212536332,
+      "val_roc_auc": 0.8364222619628244,
+      "elapsed_sec": 343.4
+    },
+    {
+      "fold": 2,
+      "val_pr_auc": 0.28964512371173756,
+      "val_roc_auc": 0.8224643078833023,
+      "elapsed_sec": 364.4
+    },
+    {
+      "fold": 3,
+      "val_pr_auc": 0.38845685168885236,
+      "val_roc_auc": 0.8611258725083737,
+      "elapsed_sec": 277.5
+    },
+    {
+      "fold": 4,
+      "val_pr_auc": 0.3269289571571032,
+      "val_roc_auc": 0.8426180788367577,
+      "elapsed_sec": 361.9
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Physics-Informed Multimodal Machine Learning and Cross-Basin Generalization for Tropical Cyclone Rapid Intensification (1980--2026)}}
+
+\author{
+  Author Name\thanks{Replace with author name, affiliation, and contact email prior to submission.} \\
+  \small Independent / Institutional Affiliation
+}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rapid intensification (RI; 24-h maximum sustained wind increase $\Delta V_{24} \ge 30\text{ kt}$) remains one of the most consequential and difficult phenomena in tropical cyclone (TC) forecasting. We present a strictly leakage-free, 47-year (1980--2026) multi-basin predictability benchmark spanning $76{,}607$ six-hourly synoptic fixes across the Western North Pacific (WP; $36{,}878$ fixes), North Atlantic (NA; $17{,}983$ fixes), and Eastern North Pacific (EP; $21{,}746$ fixes). Rather than relying solely on black-box imagery or basic environmental scalars, our framework fuses (i) thermodynamic and dynamic physics derived from ERA5 reanalysis---including Emanuel maximum potential intensity ($V_{\text{MPI}}$), potential intensity disequilibrium ($V_{\text{MPI}} - V_{\max}$), Tang--Emanuel midlevel ventilation index ($\Lambda$), 200-hPa divergence, and 850-hPa vorticity; (ii) lagged subsurface ocean heat content (GODAS TCHP and $26^\circ\text{C}$ isotherm depth coupled with storm translation speed); (iii) passive microwave inner-core ice-scattering and warm-rain structure from TC PRIMED (89/37~GHz); (iv) shear-relative geostationary 11-$\mu\text{m}$ infrared quadrant diagnostics from GridSat-B1; and (v) a multi-timestep, 11-channel shear-coordinate dual-head convolutional neural network (\texttt{ResNet34}) jointly trained to predict RI occurrence and continuous $\Delta V_{24}$. Evaluated strictly on held-out, finalized best-track, over-water-only fixes during 2020--2024 ($n = 6{,}725$; $332$ storms; excluding both landfalling 24-h windows and 2025--2026 provisional tracks), a unified three-basin out-of-fold stacked ensemble (\texttt{Pan-3 M5}, LightGBM + XGBoost + CatBoost, 61 features) achieves a pooled PR-AUC of $0.5181$, ROC-AUC of $0.9250$, Brier Skill Score (BSS) of $0.3000$, and expected calibration error (ECE) of $0.0070$, significantly outperforming single-basin Track+ERA5 baselines ($\Delta\text{PR-AUC} = +0.0400$, 95\% storm-block bootstrap CI $[+0.0027, +0.0783]$, $p = 0.0176$). On matched finalized over-water fixes using the identical ensemble architecture, \texttt{Pan-3 M5} outperforms official CIRA SHIPS predictors in all three basins, with statistically significant gains in NA ($0.4851$ vs.\ $0.4091$, $p = 0.0119$) and EP ($0.5429$ vs.\ $0.4552$, $p = 0.0062$; \texttt{Pan-3 M4} $0.5603$, $p = 0.0022$). Leave-one-basin-out transfer experiments reveal that a satellite CNN trained only on WP and NA transfers zero-shot to unseen EP storms with higher solo vision skill ($\text{ROC-AUC} = 0.8495$, $\text{PR-AUC} = 0.2787$) than an EP-only CNN ($\text{ROC-AUC} = 0.8255$, $\text{PR-AUC} = 0.2549$). TreeSHAP attribution confirms that the model is anchored in physical intensification theory, led by $V_{\text{MPI}} - V_{\max}$ ($8.88\%$), shear-aligned satellite vision logits ($8.01\%$), short-term persistence, ventilation index, and deep-layer shear. We frame this study transparently as a reanalysis-based predictability benchmark and discuss the concrete requirements for real-time operational transition.
+\end{abstract}
+
+\section*{Significance Statement}
+Sudden, explosive strengthening of tropical cyclones causes disproportionate forecast busts and coastal vulnerability, yet evaluating machine learning RI models has historically been fragmented across single basins, short test periods, or landfall-contaminated samples. By unifying 47 years of atmospheric physics, deep ocean heat, passive microwave overpasses, and shear-aligned infrared satellite imagery across three major Northern Hemisphere basins under a strict finalized over-water evaluation protocol (2020--2024), this work demonstrates three actionable scientific findings: (1) physically grounded thermodynamic disequilibrium and ventilation diagnostics remain the dominant drivers of RI skill; (2) fusing microwave/infrared structure and a shear-coordinate dual-head CNN yields well-calibrated probabilistic forecasts that outperform matched SHIPS predictor ensembles; and (3) convective organization learned by satellite vision models transfers effectively across unseen ocean basins, with multi-basin training scale outperforming smaller single-basin vision models.
+
+\section{Introduction}
+Tropical cyclone (TC) track forecasting has advanced dramatically over recent decades, whereas short-term intensity prediction---and particularly the forecasting of rapid intensification (RI), conventionally defined as a 24-h increase in maximum sustained 1-min surface winds of at least $30\text{ kt}$ ($15.4\text{ m s}^{-1}$)---remains a primary operational bottleneck \citep{kaplan2003large,demaria2014tropical}. Because RI events account for a small minority of synoptic storm states ($\approx 4.5$--$8.1\%$ over water depending on basin) while producing most Category~4--5 landfalling hurricanes and typhoons, useful probabilistic RI guidance must combine high discrimination on the rare positive class (precision--recall skill) with tight probabilistic calibration.
+
+Classical statistical-dynamical guidance such as the Statistical Hurricane Intensity Prediction Scheme Rapid Intensification Index (SHIPS-RII; \citealt{kaplan2010revised}) established that RI is governed by the interplay of large-scale environmental favorability---warm sea surface temperatures, high oceanic heat content, low vertical wind shear, abundant mid-tropospheric moisture, and upper-level divergence---with initial storm intensity and recent intensification trends. Theoretical frameworks further crystallize these controls into thermodynamic disequilibrium relative to Emanuel's maximum potential intensity ($V_{\text{MPI}} - V_{\max}$; \citealt{emanuel1986air,emanuel1995sensitivity}) and the midlevel ventilation index ($\Lambda$; \citealt{tang2010midlevel,tang2012ventilation}), which couples vertical wind shear and mid-tropospheric entropy deficit to quantify the flux of dry, low-entropy air into the storm core.
+
+In parallel, satellite remote sensing studies have demonstrated that internal convective organization---specifically the axisymmetrization of deep inner-core convection in geostationary infrared (IR) imagery and the formation of closed ice-scattering/warm-rain rings in passive microwave (PMW) imagery---provides crucial precursors to RI onset, particularly in marginal or moderate-shear environments \citep{su2020applying,razin2023tcprimed,griffin2024predicting}. Recent machine learning (ML) approaches have applied gradient-boosted decision trees, calibrated ensembles, and convolutional neural networks (CNNs) to combine satellite structure with scalar environmental diagnostics \citep{su2020applying,griffin2024predicting,eusebi2025improving}.
+
+Despite rapid progress, four methodological gaps limit fair interpretation across the ML--RI literature:
+\begin{enumerate}
+    \item \textbf{Single-basin evaluation and unquantified cross-ocean transfer:} Many studies train and validate within a single basin, leaving open whether learned environmental and convective representations reflect universal TC physics or basin-specific climatology.
+    \item \textbf{Landfall and provisional-track contamination:} Including near-landfall fixes---where overland friction guarantees $\text{RI} = 0$---artificially inflates ROC-AUC, while mixing provisional near-real-time tracks with finalized post-season best tracks introduces label noise.
+    \item \textbf{Asymmetric ablations and uncalibrated probabilities:} Reporting accuracy or ROC-AUC alone obscures false-alarm behavior on imbalanced RI events, and comparing deep networks only against weak track baselines obscures how much lift vision architectures add beyond physically engineered thermodynamics and microwave diagnostics.
+    \item \textbf{Lack of matched multi-basin SHIPS comparisons:} Few open benchmarks evaluate against official CIRA SHIPS predictors using identical model capacity, time splits, and storm-block uncertainty quantification across multiple basins.
+\end{enumerate}
+
+To address these gaps, we construct a unified, leakage-free 1980--2026 multimodal dataset spanning the Western North Pacific (WP), North Atlantic (NA), and Eastern North Pacific (EP). Our contributions are fourfold:
+\begin{itemize}
+    \item We engineer a physically comprehensive 61-feature multimodal representation fusing ERA5 thermodynamics/dynamics ($V_{\text{MPI}}$, $V_{\text{MPI}} - V_{\max}$, $\chi_m$, $\Lambda$, divergence, vorticity), lagged GODAS subsurface ocean heat coupled with translation speed, TC PRIMED 89/37~GHz PMW structure, shear-relative GridSat-B1 IR quadrants, causal 6--12-h tendencies, and an 11-channel shear-coordinate dual-head \texttt{ResNet34} trained to jointly predict RI and $\Delta V_{24}$.
+    \item We enforce a strict \textbf{Finalized Over-Water (2020--2024)} primary verification protocol ($n = 6{,}725$, $332$ storms) alongside a separate prospective stress test on 2025--2026 provisional tracks ($n = 3{,}099$) and 10{,}000-iteration paired storm-block bootstrap significance tests.
+    \item We conduct a symmetric five-step modality ablation (\texttt{M1}--\texttt{M5}), a $3 \times 3$ cross-basin and leave-one-basin-out (LOBO) zero-shot transfer study, multi-threshold RI verification ($25$--$40\text{ kt}$), continuous $\Delta V_{24}$ regression, and fair three-basin comparisons against official CIRA SHIPS predictors.
+    \item We explicitly position the benchmark as a reanalysis/best-track predictability study and analyze the physical attribution and limitations governing operational transition.
+\end{itemize}
+
+\section{Data and Leakage-Free Verification Design}
+
+\subsection{Multi-Source Observations and Reanalysis (1980--2026)}
+All storm trajectories and intensity labels are sourced from the International Best Track Archive for Climate Stewardship (IBTrACS v04r01; \citealt{knapp2010ibtracs}) at standard 6-hourly synoptic times (00, 06, 12, 18~UTC) for 1980--2026 across WP, NA, and EP. Following standard convention, a fix is labeled $\text{RI} = 1$ if $\Delta V_{24} = V_{\max}(t + 24\text{ h}) - V_{\max}(t) \ge 30\text{ kt}$ using USA agency 1-min sustained winds (\texttt{USA\_WIND}). Only fixes with valid $t$ and $t + 24\text{ h}$ intensities are retained.
+
+Environmental, oceanic, and satellite predictors are strictly aligned at or prior to forecast initialization $t$:
+\begin{itemize}
+    \item \textbf{ERA5 Atmospheric Reanalysis \citep{hersbach2020era5}:} Accessed via the Analysis-Ready Cloud-Optimized (ARCO) archive ($0.25^\circ$, hourly) using wrap-safe spatial slicing across the Prime Meridian and Date Line. Storm-centered annular and areal diagnostics include sea surface temperature (\texttt{era5\_sst\_c}), basin-relative SST anomaly, 850--200-hPa vector vertical wind shear magnitude and components ($u_s, v_s$), 700-hPa relative humidity, 200-hPa horizontal divergence, 850-hPa relative vorticity, outflow temperature ($T_{\text{outflow}}$), compact 4-level/2-moisture Emanuel $V_{\text{MPI}}$ (validated against CIRA SHIPS \texttt{VMPI} at $r = 0.749$ in WP), disequilibrium $V_{\text{MPI}} - V_{\max}$, mid-tropospheric entropy deficit $\chi_m$, and Tang--Emanuel ventilation index $\Lambda = V_{\text{shear}}\,\chi_m / V_{\text{MPI}}$ \citep{tang2012ventilation}.
+    \item \textbf{GODAS Subsurface Ocean \citep{behringer2004godas}:} Monthly global potential temperature profiles ($0$--$305\text{ m}$) from NCEP GODAS are strictly lagged by one calendar month ($t - 1\text{ month}$) to prevent intra-month look-ahead leakage and bilinearly interpolated to storm center to obtain Tropical Cyclone Heat Potential (TCHP), $26^\circ\text{C}$ isotherm depth ($Z_{26}$), upper-100-m mean temperature ($T_{100}$), SST$-T_{100}$ stratification, and translation-speed coupling ratios ($\text{TCHP} / V_{\text{trans}}$ and $Z_{26}\sqrt{V_{\text{trans}}}$) capturing cold-wake upwelling resistance.
+    \item \textbf{GridSat-B1 Geostationary IR \citep{knapp2011gridsat}:} Storm-centered $128 \times 128$ pixel patches ($0.07^\circ$ spacing, $\approx 1000\text{ km} \times 1000\text{ km}$) of 11-$\mu\text{m}$ brightness temperature (\texttt{irwin\_cdr}), 6.7-$\mu\text{m}$ water vapor (\texttt{irwvp}), and 3-h/6-h temporal differences are extracted for all $76{,}607$ fixes. Scalar summaries include inner-core ($r \le 100\text{ km}$) minimum and mean $T_b$, cold-cloud areal fraction ($T_b < 210\text{ K}$ within $200\text{ km}$), azimuthal symmetry, and four shear-relative quadrant means (downshear-left DL, upshear-left UL, upshear-right UR, downshear-right DR, plus upshear-minus-downshear asymmetry $\text{UL}+\text{UR}-\text{DL}-\text{DR}$).
+    \item \textbf{TC PRIMED Passive Microwave \citep{razin2023tcprimed}:} Intercalibrated conical-scanning PMW overpasses (SSM/I, SSMIS, TMI, AMSR-E, AMSR2, GMI; 1987--2025) are causally matched using only the most recent overpass within $[t - 12\text{ h}, t]$ to extract 89-GHz polarization-corrected temperature (PCT89) inner-core minima, means, 10th percentiles, azimuthal symmetry, 37-GHz PCT/vertical brightness temperatures, and overpass age. Post-1998 12-h PMW coverage exceeds $79\%$ in EP and $95\%$ in NA/WP.
+    \item \textbf{Official CIRA SHIPS Archives:} Historical developmental predictor files (\texttt{lsdiagw} 1990--2021 for WP; \texttt{lsdiaga} 1982--2025 for NA; \texttt{lsdiage} 1982--2025 for EP) are parsed uniformly at $t \le 0\text{ h}$ using fixed-width columns to extract 34 causal SHIPS predictors including real past 6-h and 12-h intensity changes ($V_{\max}(0) - V_{\max}(-12)$), distance to land (\texttt{DTL}), \texttt{VMPI}, \texttt{SHRD}, \texttt{SHDC}, layer humidity, \texttt{D200}, \texttt{Z850}, \texttt{EPOS}, ocean heat content, and \texttt{IR00} brightness-temperature statistics.
+\end{itemize}
+
+\subsection{Strict Temporal Split, Finalized Over-Water Filter, and Statistical Testing}
+To eliminate temporal and storm-level data leakage, all model training, hyperparameter tuning, out-of-fold (OOF) stacking, Platt calibration, and F1 threshold selection are restricted exclusively to seasons $1980$--$2019$ using 5-fold season-grouped cross-validation (\texttt{GroupKFold} on \texttt{SEASON}). All years $\ge 2020$ are strictly held out.
+
+Crucially, IBTrACS records from 2025--2026 include near-real-time provisional tracks, and raw synoptic archives contain landfalling fixes where overland friction trivially suppresses RI. We therefore define our \textbf{Primary Verification Benchmark} as \textbf{Finalized Best Track (2020--2024) \& Strictly Over-Water across the entire $[t, t+24\text{ h}]$ window} (\texttt{DIST2LAND} $> 0$ and \texttt{LANDFALL} $> 0$ at $t, t+6, t+12, t+18, t+24\text{ h}$), auditing 2025--2026 provisional fixes separately as a prospective stress test (Table~\ref{tab:dataset}).
+
+\begin{table}[t]
+\centering
+\caption{Three-basin dataset summary (1980--2026) and strict Finalized Over-Water (2020--2024) verification split.}
+\label{tab:dataset}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Basin & Total (1980--2026) & Train ($<2020$) & Fin.\ 2020--24 All & \textbf{Fin.\ OW (2020--24)} & OW Storms & OW RI Rate & Prov.\ 2025--26 \\
+\midrule
+WP & 36,878 & 32,612 & 3,036 & \textbf{2,581} & 131 & 8.14\% & 1,230 \\
+NA & 17,983 & 14,825 & 2,647 & \textbf{2,175} & 108 & 4.64\% & 511 \\
+EP & 21,746 & 18,381 & 2,007 & \textbf{1,969} & 93 & 6.30\% & 1,358 \\
+\midrule
+\textbf{Total} & \textbf{76,607} & \textbf{65,818} & \textbf{7,690} & \textbf{6,725} & \textbf{332} & \textbf{6.47\%} & \textbf{3,099} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+All model comparisons report Precision--Recall Area Under the Curve (PR-AUC; average precision), ROC-AUC, Brier Skill Score ($\text{BSS} = 1 - \text{BS}/\text{BS}_{\text{clim}}$), 10-bin Expected Calibration Error (ECE), Probability of Detection (POD), False Alarm Ratio (FAR), Critical Success Index (CSI), and F1 score. Statistical significance of $\Delta\text{PR-AUC}$ between paired models is quantified via $10{,}000$-iteration paired storm-block bootstrapping (resampling entire storms \texttt{SID} with replacement) to account for serial autocorrelation along storm tracks.
+
+\section{Multimodal Architecture and Modality Ladder}
+
+\subsection{11-Channel Shear-Coordinate Dual-Head \texttt{ResNet34}}
+To capture spatiotemporal convective evolution relative to the storm's environmental wind shear vector without manual image interpolation artifacts, we construct an 11-channel $128 \times 128$ input tensor on GPU for each synoptic time $t$:
+\begin{enumerate}
+    \item Channels 1--4: normalized GridSat-B1 11-$\mu\text{m}$ IR, 6.7-$\mu\text{m}$ WV, 3-h IR difference, and 6-h IR difference at time $t$.
+    \item Channels 5--8: the corresponding 4 GridSat-B1 channels at $t - 6\text{ h}$ (zero-masked if unavailable), allowing the network to perceive 6-h structural organization and eye-clearing trends directly.
+    \item Channels 9--11: storm-centered physical shear-coordinate maps---along-shear distance $s_{\parallel} / 450\text{ km}$, cross-shear left-of-shear distance $s_{\perp} / 450\text{ km}$, and normalized radius $r / 450\text{ km}$---computed dynamically from each storm's latitude and ERA5 850--200-hPa shear unit vector $(\hat{u}_s, \hat{v}_s)$.
+\end{enumerate}
+A \texttt{ResNet34} backbone \citep{he2016deep} with concatenated global average and max pooling feeds a 64-dimensional bottleneck and two simultaneous prediction heads: (a) a binary RI classification logit trained with class-weighted binary cross-entropy, and (b) an auxiliary continuous $\Delta V_{24}$ regression head trained with Smooth-L1 loss ($\lambda_{\text{reg}} = 0.18$). Each of the 5 \texttt{GroupKFold(SEASON)} folds is normalized strictly using fold-training patch statistics, producing strictly leak-free OOF vision logits (\texttt{sat\_v3\_vis\_logit}), dual-head $\Delta V_{24}$ predictions (\texttt{sat\_v3\_dv24\_pred}), and their causal 6-h and 12-h temporal tendencies (5 compact vision features). We trained one joint 5-fold backbone on WP+NA ($47{,}437$ train fixes)---which also enables strictly zero-shot evaluation on unseen EP storms---and an independent 5-fold EP backbone ($18{,}381$ train fixes) to complete the symmetric ablation and measure cross-basin vision transfer directly.
+
+\subsection{Symmetric Five-Step Modality Ladder and Multi-Architecture Stacking}
+To isolate the contribution of each data modality cleanly across all three oceans, we define an identical progressive feature ladder:
+\begin{itemize}
+    \item \texttt{M1\_Track} (11 features): storm position, intensity, pressure, translation speed/direction, distance to land, month, and past 6-h/12-h intensity changes.
+    \item \texttt{M2\_Track\_ERA5} (15 features): \texttt{M1} + basic ERA5 SST, SST anomaly, 850--200-hPa shear magnitude, and 700-hPa RH.
+    \item \texttt{M3\_FullPhysics\_Ocean} (31 features): \texttt{M2} + full ERA5 thermodynamics/dynamics ($V_{\text{MPI}}$, $V_{\text{MPI}} - V_{\max}$, $\chi_m$, $\Lambda$, $T_{\text{outflow}}$, 200-hPa divergence, 850-hPa vorticity, shear components/angle) + lagged GODAS ocean heat and translation-speed coupling.
+    \item \texttt{M4\_Phys\_PMW\_IR} (56 features): \texttt{M3} + causal 6--12-h environmental/IR tendencies (8) + TC PRIMED 89/37~GHz PMW structure (8) + GridSat-B1 IR and shear-relative quadrant diagnostics (9).
+    \item \texttt{M5\_Plus\_ResNet34\_v3} (61 features): \texttt{M4} + the 5 compact scalar outputs and tendencies from the 11-channel shear-coordinate dual-head \texttt{ResNet34}.
+\end{itemize}
+Every model step uses the exact same three-family gradient-boosted ensemble: LightGBM \citep{ke2017lightgbm}, histogram XGBoost \citep{chen2016xgboost}, and CatBoost \citep{prokhorenkova2018catboost}. Each base family is trained via 5-fold season-grouped CV, independently Platt-calibrated \citep{platt1999probabilistic} using OOF logits, and combined via nested OOF logistic stacking ($C = 0.5$) with an OOF F1-maximizing decision threshold. Continuous $\Delta V_{24}$ regression uses an equal-weight 5-fold ensemble of LightGBM, XGBoost, and CatBoost regressors.
+
+\section{Results}
+
+\subsection{Symmetric Modality Ablation Across WP, NA, and EP}
+Table~\ref{tab:ablation} and Figure~\ref{fig:fig1} present the complete $3 \times 5$ modality ablation on our primary Finalized Over-Water (2020--2024) benchmark.
+
+\begin{table}[t]
+\centering
+\caption{Symmetric five-step modality ablation on Finalized Over-Water fixes (2020--2024) using the identical \texttt{LGB+XGB+CB} OOF-stacked ensemble. Paired storm-block bootstraps ($10{,}000$ iterations) test $\Delta\text{PR-AUC}$ relative to \texttt{M2}.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Basin & Model Step & Feats & PR-AUC & ROC-AUC & BSS & ECE & POD & FAR & CSI & F1 \\
+\midrule
+WP & \texttt{M1\_Track} & 11 & 0.4545 & 0.8543 & 0.2277 & 0.0156 & 0.5524 & 0.5704 & 0.3187 & 0.4833 \\
+WP & \texttt{M2\_Track\_ERA5} & 15 & 0.4966 & 0.8894 & 0.2679 & 0.0105 & 0.5048 & 0.5602 & 0.3072 & 0.4701 \\
+WP & \texttt{M3\_FullPhysics\_Ocean} & 31 & 0.5074 & 0.8983 & 0.2790 & 0.0096 & 0.5048 & 0.5160 & 0.3282 & 0.4942 \\
+WP & \texttt{M4\_Phys\_PMW\_IR} & 56 & 0.5297 & \textbf{0.9132} & \textbf{0.3026} & 0.0189 & 0.5095 & \textbf{0.4216} & \textbf{0.3715} & \textbf{0.5418} \\
+WP & \texttt{M5\_Plus\_ResNet34\_v3} & 61 & \textbf{0.5420} & 0.9121 & 0.2985 & 0.0175 & 0.5000 & 0.4415 & 0.3584 & 0.5276 \\
+\multicolumn{11}{l}{\quad\textit{WP Bootstrap $\Delta\text{PR-AUC}$: \texttt{M4} $-$ \texttt{M2} $= +0.0330$ ($p=0.0606$); \texttt{M5} $-$ \texttt{M2} $= +0.0453$, 95\% CI $[+0.0049, +0.0879]$, $p = 0.0160$.}} \\
+\midrule
+NA & \texttt{M1\_Track} & 11 & 0.3114 & 0.8597 & 0.1275 & 0.0080 & 0.4950 & 0.7788 & 0.1805 & 0.3058 \\
+NA & \texttt{M2\_Track\_ERA5} & 15 & 0.3964 & 0.8838 & 0.1774 & 0.0151 & 0.5248 & 0.7546 & 0.2008 & 0.3344 \\
+NA & \texttt{M3\_FullPhysics\_Ocean} & 31 & 0.4255 & 0.8979 & 0.2020 & 0.0176 & 0.5743 & 0.7056 & 0.2417 & 0.3893 \\
+NA & \texttt{M4\_Phys\_PMW\_IR} & 56 & 0.4492 & \textbf{0.9054} & 0.2275 & 0.0161 & 0.5941 & 0.7087 & \textbf{0.2429} & \textbf{0.3909} \\
+NA & \texttt{M5\_Plus\_ResNet34\_v3} & 61 & \textbf{0.4554} & 0.9031 & \textbf{0.2303} & 0.0173 & 0.6238 & 0.7353 & 0.2283 & 0.3717 \\
+\multicolumn{11}{l}{\quad\textit{NA Bootstrap $\Delta\text{PR-AUC}$: \texttt{M4} $-$ \texttt{M2} $= +0.0527$ ($p=0.0093$); \texttt{M5} $-$ \texttt{M2} $= +0.0589$, 95\% CI $[+0.0050, +0.1225]$, $p = 0.0165$.}} \\
+\midrule
+EP & \texttt{M1\_Track} & 11 & 0.4583 & 0.9144 & 0.2521 & 0.0097 & 0.6290 & 0.6502 & 0.2900 & 0.4496 \\
+EP & \texttt{M2\_Track\_ERA5} & 15 & 0.5369 & 0.9287 & \textbf{0.3147} & 0.0158 & 0.6774 & 0.6019 & \textbf{0.3347} & \textbf{0.5015} \\
+EP & \texttt{M3\_FullPhysics\_Ocean} & 31 & 0.5346 & 0.9344 & 0.3140 & 0.0106 & 0.6210 & 0.6111 & 0.3143 & 0.4783 \\
+EP & \texttt{M4\_Phys\_PMW\_IR} & 56 & \textbf{0.5390} & 0.9377 & 0.3114 & 0.0141 & 0.5323 & 0.5875 & 0.3028 & 0.4648 \\
+EP & \texttt{M5\_Plus\_ResNet34\_v3} & 61 & 0.5293 & \textbf{0.9386} & 0.3095 & 0.0122 & 0.5000 & \textbf{0.5753} & 0.2981 & 0.4593 \\
+\multicolumn{11}{l}{\quad\textit{EP Bootstrap $\Delta\text{PR-AUC}$: \texttt{M4} $-$ \texttt{M2} $= +0.0021$ ($p=0.4785$); \texttt{M5} $-$ \texttt{M2} $= -0.0076$ ($p=0.5953$).}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_paper_ablation_and_pr_roc.png}
+\caption{(A) Symmetric five-step modality ablation across WP, NA, and EP on Finalized Over-Water (2020--2024) fixes, with the hollow green triangle denoting strictly zero-shot \texttt{WP+NA$\rightarrow$EP} \texttt{M5}. (B) Pooled three-basin precision--recall curves ($n = 6{,}725$, baseline RI rate $6.47\%$) with iso-F1 contours. (C) Quantile calibration reliability curves for \texttt{Pan-3 M4} showing tight calibration across all three oceans ($\text{ECE} = 0.0116$--$0.0127$).}
+\label{fig:fig1}
+\end{figure}
+
+In both WP and NA, every physical and satellite tier yields consistent gains in PR-AUC: WP rises monotonically from $0.4545$ (\texttt{M1}) to $0.5420$ (\texttt{M5}; $+0.0453$ over \texttt{M2}, $p = 0.0160$), and NA climbs from $0.3114$ (\texttt{M1}) to $0.4554$ (\texttt{M5}; $+0.0589$ over \texttt{M2}, $p = 0.0165$). In EP, where compact cyclones evolve over a sharp SST gradient in relatively quiescent shear regimes, basic track and ERA5 fields already reach $0.5369$ PR-AUC, while full physics and satellite inputs continue to elevate ROC-AUC ($0.9287 \to 0.9386$) and lower false alarm ratio ($0.6019 \to 0.5753$).
+
+\subsection{Cross-Basin Zero-Shot Transfer and Unified Pan-Basin Modeling}
+Pooling all three basins during training ($n = 65{,}818$ fixes, $<2020$) produces our strongest overall models while dramatically improving probability calibration (Table~\ref{tab:panbasin}, Figure~\ref{fig:fig2}A--B). \texttt{Pan-3 M5} raises pooled three-basin PR-AUC from $0.4781$ (single-basin \texttt{M2}) to $0.5181$ ($\Delta = +0.0400$, 95\% CI $[+0.0027, +0.0783]$, $p = 0.0176$), achieving $\text{BSS} = 0.3000$, $\text{ROC-AUC} = 0.9250$, and $\text{ECE} = 0.0070$. Within individual basins, \texttt{Pan-3 M5} reaches $0.5422$ PR-AUC in WP ($+0.0456$ vs.\ \texttt{M2}, $p = 0.0305$) and $0.4696$ PR-AUC in NA ($+0.0732$ vs.\ \texttt{M2}, 95\% CI $[+0.0163, +0.1242]$, $p = 0.0052$), while \texttt{Pan-3 M4} reaches $0.5411$ PR-AUC and $0.9425$ ROC-AUC in EP.
+
+\begin{table}[t]
+\centering
+\caption{Leave-one-basin-out (LOBO) zero-shot transfer and unified three-basin (\texttt{Pan-3}) performance on Finalized Over-Water fixes (2020--2024).}
+\label{tab:panbasin}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Experiment & Feats & PR-AUC & ROC-AUC & BSS & ECE & CSI & F1 \\
+\midrule
+LOBO \texttt{WP+NA $\rightarrow$ EP} (\texttt{M4}) & 56 & 0.4864 & 0.9351 & 0.2381 & 0.0215 & 0.2848 & 0.4433 \\
+LOBO \texttt{WP+NA $\rightarrow$ EP} (\texttt{M5} Zero-Shot CNN) & 61 & 0.4736 & 0.9312 & 0.2373 & 0.0199 & 0.3025 & 0.4645 \\
+LOBO \texttt{WP+EP $\rightarrow$ NA} (\texttt{M4}) & 56 & 0.4120 & 0.9040 & 0.2174 & 0.0111 & 0.2642 & 0.4179 \\
+LOBO \texttt{NA+EP $\rightarrow$ WP} (\texttt{M4}) & 56 & 0.4371 & 0.8971 & 0.2509 & 0.0205 & 0.3000 & 0.4615 \\
+\midrule
+\texttt{Pan-3} $\rightarrow$ WP (\texttt{M4} / \textbf{\texttt{M5}}) & 56 / 61 & 0.5286 / \textbf{0.5422} & 0.9160 / \textbf{0.9161} & 0.3090 / \textbf{0.3122} & 0.0116 / 0.0146 & 0.3668 / 0.3623 & 0.5367 / 0.5319 \\
+\texttt{Pan-3} $\rightarrow$ NA (\texttt{M4} / \textbf{\texttt{M5}}) & 56 / 61 & 0.4562 / \textbf{0.4696} & \textbf{0.9172} / 0.9171 & 0.2454 / \textbf{0.2558} & 0.0126 / \textbf{0.0113} & 0.2764 / \textbf{0.2857} & 0.4331 / \textbf{0.4444} \\
+\texttt{Pan-3} $\rightarrow$ EP (\textbf{\texttt{M4}} / \texttt{M5}) & 56 / 61 & \textbf{0.5411} / 0.5252 & \textbf{0.9425} / 0.9402 & \textbf{0.3172} / 0.3108 & 0.0127 / \textbf{0.0067} & \textbf{0.3515} / 0.3505 & \textbf{0.5201} / 0.5190 \\
+\midrule
+All 3 Basins Pooled (\texttt{M2} Single) & 15 & 0.4781 & 0.9007 & 0.2615 & 0.0098 & 0.3054 & 0.4679 \\
+All 3 Basins Pooled (\texttt{Pan-3 M4}) & 56 & 0.5121 & \textbf{0.9257} & 0.2978 & \textbf{0.0063} & 0.3387 & 0.5060 \\
+\textbf{All 3 Basins Pooled (\texttt{Pan-3 M5})} & \textbf{61} & \textbf{0.5181} & 0.9250 & \textbf{0.3000} & 0.0070 & \textbf{0.3391} & \textbf{0.5064} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_paper_cross_basin_transfer.png}
+\caption{(A) Pairwise $3 \times 3$ cross-basin zero-shot transfer matrix using \texttt{M4} (56 features) on Finalized Over-Water (2020--2024) fixes. (B) Comparison of Single-Basin \texttt{M2}, Leave-One-Basin-Out (LOBO) zero-shot transfer, \texttt{Pan-3 M4}, and \texttt{Pan-3 M5}. (C) Matched Finalized Over-Water benchmark against official CIRA SHIPS predictor ensembles across WP, NA, and EP.}
+\label{fig:fig2}
+\end{figure}
+
+Remarkably, the LOBO experiments confirm strong physical transfer across completely unseen ocean basins: a model trained only on WP and EP (\texttt{WP+EP $\rightarrow$ NA}) achieves $0.4120$ PR-AUC and $0.9040$ ROC-AUC on Atlantic hurricanes, outperforming the Atlantic-trained \texttt{M2} baseline ($0.3964$ PR-AUC, $0.8838$ ROC-AUC). Equally notable, evaluating the solo satellite \texttt{ResNet34} trained only on WP+NA ($47{,}437$ fixes) zero-shot on unseen EP ($\ge 2020$, $n = 3{,}365$) yields higher solo vision skill ($\text{ROC-AUC} = 0.8495$, $\text{PR-AUC} = 0.2787$, $\Delta V_{24}\text{ MAE} = 11.24\text{ kt}$) than an EP-only \texttt{ResNet34} ($18{,}381$ fixes; $\text{ROC-AUC} = 0.8255$, $\text{PR-AUC} = 0.2549$, $\text{MAE} = 11.32\text{ kt}$). This indicates that convective organization relative to vertical wind shear obeys universal storm-scale dynamics where cross-ocean sample size outweighs basin-specific overfitting.
+
+\subsection{Official CIRA SHIPS Benchmark Across All Three Basins}
+To provide a rigorous, fair baseline against the operational predictor suite, we trained the identical 5-fold \texttt{LGB+XGB+CB} stacked ensemble on our uniformly parsed 34-feature CIRA SHIPS archive (\texttt{SHIPS-Ens}, including real past-12-h \texttt{DELV}, \texttt{VMPI}, \texttt{POT\_GAP}, shear, moisture, ocean heat, and \texttt{IR00} cloud-top statistics) and evaluated on exact matched Finalized Over-Water fixes (Table~\ref{tab:ships}, Figure~\ref{fig:fig2}C).
+
+\begin{table}[t]
+\centering
+\caption{Matched Finalized Over-Water benchmark against official CIRA SHIPS predictors using the identical \texttt{LGB+XGB+CB} OOF-stacked ensemble.}
+\label{tab:ships}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrcccccr}
+\toprule
+Basin (Years) & Matched OW (Storms) & \texttt{SHIPS-Ens} & \texttt{Pan-3 M4} & \texttt{Pan-3 M5} & $\Delta(\text{M5}-\text{SHIPS})$ & 95\% CI & 1-sided $p$ \\
+\midrule
+WP (2020--2021) & 755 (49) & 0.5864 & 0.6100 & \textbf{0.6134} & $+0.0270$ & $[-0.0522, +0.0892]$ & 0.2414 \\
+NA (2020--2024) & 1,579 (104) & 0.4091 & 0.4711 & \textbf{0.4851} & $\mathbf{+0.0760}$ & $[+0.0085, +0.1390]$ & \textbf{0.0119} \\
+EP (2020--2024) & 1,388 (90) & 0.4552 & \textbf{0.5603} & 0.5429 & $\mathbf{+0.0876}$ & $[+0.0185, +0.1621]$ & \textbf{0.0062} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Both \texttt{Pan-3 M4} and \texttt{Pan-3 M5} outperform \texttt{SHIPS-Ens} in every basin. Over the full five-year finalized periods in NA ($1{,}579$ fixes, 104 storms) and EP ($1{,}388$ fixes, 90 storms), the gains are large and statistically significant (\texttt{Pan-3 M5}: $+0.0760$ PR-AUC in NA, $p = 0.0119$; $+0.0876$ in EP, $p = 0.0062$; \texttt{Pan-3 M4} reaches $+0.1051$ in EP, $p = 0.0022$). In WP, where the public CIRA archive currently terminates in 2021 ($755$ matched over-water fixes), \texttt{Pan-3 M5} improves PR-AUC by $+0.0270$ ($0.6134$ vs.\ $0.5864$).
+
+\subsection{Physical Interpretation}
+TreeSHAP attribution \citep{lundberg2017unified} computed on the pooled Finalized Over-Water test set for the 61-feature \texttt{Pan-3 M5} architecture (Figure~\ref{fig:fig3}) demonstrates that model decisions reflect established tropical cyclone physics:
+\begin{itemize}
+    \item \textbf{Modality attribution shares:} ERA5 atmospheric physics accounts for the largest share ($32.51\%$), followed by track/persistence ($27.64\%$), the 11-channel shear-coordinate \texttt{ResNet34} ($10.72\%$), GridSat IR and shear-relative quadrants ($8.67\%$), TC PRIMED 89/37~GHz PMW ($8.31\%$), causal 6--12-h tendencies ($7.61\%$), and GODAS ocean heat and speed coupling ($4.54\%$). Combined satellite modalities contribute $27.7\%$ of total attribution.
+    \item \textbf{Dominant individual predictors:} Potential intensity disequilibrium $V_{\text{MPI}} - V_{\max}$ ranks \#1 ($8.88\%$), followed by the shear-aligned vision logit \texttt{sat\_v3\_vis\_logit} ($8.01\%$), 6-h persistence \texttt{dv\_past\_6h} ($5.40\%$), Tang--Emanuel ventilation index \texttt{era5\_vent\_index} ($5.12\%$), and 850--200-hPa shear ($5.06\%$).
+    \item \textbf{Nonlinear thermodynamic--ventilation coupling (Figure~\ref{fig:fig3}B):} The SHAP response to $V_{\text{MPI}} - V_{\max}$ exhibits a sharp physical transition near $50\text{ kt}$, rising to strongly positive log-odds when disequilibrium is high ($60$--$130\text{ kt}$) and ventilation $\Lambda$ is low (yellow points), while elevated ventilation (purple points) dampens intensification potential even over warm water.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_paper_shap_and_physics.png}
+\caption{(A) Top 15 pan-basin RI predictors ranked by share of mean $|\text{SHAP}|$ on Finalized Over-Water (2020--2024) fixes, color-coded by modality with total modality shares inset. (B) Two-dimensional physical interaction between potential intensity disequilibrium ($V_{\text{MPI}} - V_{\max}$) and its SHAP log-odds impact, colored by Tang--Emanuel ventilation index ($\Lambda$).}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Multi-Threshold RI, Continuous $\Delta V_{24}$, Regimes, and Prospective Stress Test}
+Evaluating \texttt{Pan-3 M4} across intensification thresholds from $25$ to $40\text{ kt}$ in 24~h (Table~\ref{tab:thresholds}, Figure~\ref{fig:fig4}A) confirms robust skill even for extreme RI ($\Delta V_{24} \ge 40\text{ kt}$, base rates $2.0$--$4.2\%$), where ROC-AUC rises to $0.953$--$0.959$ and PR-AUC remains $0.422$--$0.514$. Continuous $\Delta V_{24}$ regression achieves finalized over-water MAE of $8.98\text{ kt}$ ($r = 0.774$) in WP, $7.05\text{ kt}$ ($r = 0.712$) in NA, and $6.89\text{ kt}$ ($r = 0.792$) in EP (Figure~\ref{fig:fig4}C).
+
+\begin{table}[t]
+\centering
+\caption{Multi-threshold RI verification (Finalized Over-Water 2020--2024, \texttt{Pan-3 M4}) and continuous $\Delta V_{24}$ regression.}
+\label{tab:thresholds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Threshold / Task & Basin & Rate / $N$ & PR-AUC / MAE & ROC-AUC / RMSE & BSS / $R^2$ & CSI / $r$ & F1 \\
+\midrule
+$\Delta V_{24} \ge 25\text{ kt}$ & WP / NA / EP & 12.3 / 7.6 / 9.0\% & 0.578 / 0.454 / 0.585 & 0.896 / 0.894 / 0.930 & 0.316 / 0.230 / 0.346 & 0.359 / 0.268 / 0.385 & 0.528 / 0.423 / 0.556 \\
+$\Delta V_{24} \ge 30\text{ kt}$ & WP / NA / EP & 8.1 / 4.6 / 6.3\% & 0.529 / 0.456 / 0.541 & 0.916 / 0.917 / 0.943 & 0.309 / 0.245 / 0.317 & 0.367 / 0.276 / 0.352 & 0.537 / 0.433 / 0.520 \\
+$\Delta V_{24} \ge 35\text{ kt}$ & WP / NA / EP & 6.0 / 3.0 / 4.7\% & 0.502 / 0.516 / 0.571 & 0.932 / 0.951 / 0.953 & 0.296 / 0.297 / 0.325 & 0.373 / 0.299 / 0.354 & 0.543 / 0.460 / 0.523 \\
+$\Delta V_{24} \ge 40\text{ kt}$ & WP / NA / EP & 4.2 / 2.0 / 3.2\% & 0.514 / 0.422 / 0.459 & 0.953 / 0.958 / 0.959 & 0.289 / 0.248 / 0.262 & 0.364 / 0.297 / 0.316 & 0.533 / 0.458 / 0.480 \\
+\midrule
+Continuous $\Delta V_{24}$ & WP / NA / EP & 2,581 / 2,175 / 1,969 & 8.98 / 7.05 / 6.89 kt & 12.43 / 10.00 / 10.38 kt & 0.598 / 0.505 / 0.626 & 0.774 / 0.712 / 0.792 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Stratifying by dynamical regime across all three basins (Figure~\ref{fig:fig4}B) reveals that the largest multimodal gains occur in \textbf{moderate vertical wind shear ($7.5$--$12.5\text{ m s}^{-1}$, $n = 2{,}012$, $69$ RI events)}, where PR-AUC surges from $0.2538$ (\texttt{M2}) to $0.4205$ (\texttt{Pan-3 M4}) and $0.3948$ (\texttt{Pan-3 M5}). Physically, environmental scalars alone struggle to separate sheared vortices that succumb to ventilation from those that successfully align and undergo RI, whereas microwave ice-scattering symmetry and shear-relative IR convection directly resolve vortex resilience. In the separate \textbf{2025--2026 provisional stress test}, \texttt{Pan-3 M4} maintains strong discrimination without retraining (WP $\text{PR-AUC} = 0.5050 / \text{ROC} = 0.9146$; NA $0.7267 / 0.9686$; EP $0.4441 / 0.8892$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_paper_thresholds_and_regimes.png}
+\caption{(A) Multi-threshold RI PR-AUC ($25$--$40\text{ kt}$ in 24~h) for \texttt{Pan-3 M4}. (B) Regime-stratified PR-AUC across intensity and vertical shear regimes on pooled Finalized Over-Water fixes. (C) Predicted versus observed 24-h intensity change ($\Delta V_{24}$) across WP, NA, and EP.}
+\label{fig:fig4}
+\end{figure}
+
+\section{Limitations and Path to Operational Deployment}
+We emphasize three important scientific caveats regarding operational interpretation:
+\begin{enumerate}
+    \item \textbf{Reanalysis and Best-Track Predictability vs.\ Real-Time Operations:} Atmospheric fields come from ERA5 reanalysis and initial intensities/tracks come from finalized IBTrACS best tracks rather than operational GFS/ECMWF NWP forecast fields and real-time ATCF working best tracks. Because post-season reanalysis smooths center-fix and intensity estimation errors, the scores reported here represent a \emph{reanalysis predictability benchmark} rather than live operational warning performance. Note that our \texttt{SHIPS-Ens} baseline also uses historical SHIPS developmental diagnostics evaluated on identical best-track RI targets, ensuring internal fairness within this hindcast framework.
+    \item \textbf{Diminishing Marginal Returns of Complex Vision Backbones:} Once physically grounded thermodynamics ($V_{\text{MPI}} - V_{\max}$, $\Lambda$), PMW ice-scattering diagnostics, and shear-relative IR quadrants are included (\texttt{M4}), adding deep CNN embeddings (\texttt{M5}) delivers a real but modest incremental lift ($+0.006$--$0.013$ PR-AUC in WP, NA, and pooled Pan-3), and slightly underperforms \texttt{M4} in EP alone. Future vision gains will likely require native microwave-plus-IR multi-sensor spatial grids rather than deeper IR-only architectures.
+    \item \textbf{Operational Transition:} Translating \texttt{Pan-3 M5} into real-time guidance requires replacing ERA5 with operational global NWP analysis/forecast fields (e.g., GFS or IFS), integrating real-time geostationary IR (GOES-R/Himawari) and low-latency PMW swaths, and recalibrating probabilities against operational ATCF working best tracks.
+\end{enumerate}
+
+\section{Conclusions}
+Across 47 years and three Northern Hemisphere ocean basins ($76{,}607$ synoptic fixes), we have demonstrated that fusing theoretical tropical cyclone thermodynamics, lagged subsurface ocean heat, passive microwave inner-core observations, and shear-aligned infrared satellite deep learning produces well-calibrated ($\text{ECE} = 0.0063$--$0.0070$), physically interpretable probabilistic RI forecasts. Under a strict finalized over-water verification protocol (2020--2024, $n = 6{,}725$), a single unified three-basin model (\texttt{Pan-3 M5}) significantly outperforms single-basin Track+ERA5 baselines ($p = 0.0176$) and matched official CIRA SHIPS ensembles in both the North Atlantic ($p = 0.0119$) and Eastern North Pacific ($p = 0.0062$), with the sharpest gains occurring in moderate-shear regimes ($+0.14$--$0.17$ PR-AUC). Moreover, leave-one-basin-out experiments show that shear-coordinate satellite vision representations transfer effectively across unseen ocean basins, highlighting the value of pan-basin training for global tropical cyclone intensity research.
+
+\section*{Data Availability Statement}
+All raw datasets used in this study are publicly available: IBTrACS v04r01 (NOAA NCEI), ARCO-ERA5 (Google Cloud Public Datasets / ECMWF), NCEP GODAS (NOAA PSL), GridSat-B1 (NOAA NCEI / AWS Open Data), TC PRIMED v01r01 (NOAA NCEI / AWS Open Data), and CIRA SHIPS developmental data (Colorado State University RAMMB/CIRA). Full processing, training, evaluation, and visualization scripts are archived in the project repository.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

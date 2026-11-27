@@ -1,0 +1,1037 @@
+{
+  "bm5_features": [
+    "LAT",
+    "abs_lat",
+    "LON",
+    "USA_WIND",
+    "USA_PRES",
+    "STORM_SPEED",
+    "STORM_DIR",
+    "DIST2LAND",
+    "dv_past_6h",
+    "dv_past_12h",
+    "month",
+    "era5_sst_c",
+    "era5_sst_anom",
+    "era5_shear_850_200",
+    "era5_rh_700",
+    "irwin_min_100km",
+    "irwin_mean_100km",
+    "irwin_pct_cold_210K_200km",
+    "irwin_azimuthal_sym_200km",
+    "godas_tchp_kj",
+    "godas_z26_m",
+    "godas_t100_c",
+    "godas_sst_diff_c",
+    "dv_accel_6h",
+    "shear_tend_12h",
+    "shear_tend_24h",
+    "rh_tend_12h",
+    "sst_tend_12h",
+    "irwin_mean_tend_6h",
+    "irwin_mean_tend_12h",
+    "irwin_sym_tend_6h",
+    "pmw_pct89_min_100km",
+    "pmw_pct89_mean_100km",
+    "pmw_pct89_p10_150km",
+    "pmw_pct89_sym_150km",
+    "pmw_pct37_min_100km",
+    "pmw_tb37v_mean_100km",
+    "pmw_hours_since_overpass",
+    "pmw_valid_12h",
+    "era5_vmpi_kt",
+    "era5_pot_gap_kt",
+    "era5_chi_m",
+    "era5_vent_index",
+    "era5_t_outflow_c",
+    "era5_div_200",
+    "era5_vor_850",
+    "era5_shear_u",
+    "era5_shear_v",
+    "era5_shear_dir_deg",
+    "irwin_dl_200km",
+    "irwin_ul_200km",
+    "irwin_ur_200km",
+    "irwin_dr_200km",
+    "irwin_up_minus_down_200km",
+    "godas_tchp_speed_ratio",
+    "godas_z26_speed_prod",
+    "sat_v2_cnn_logit",
+    "sat_v2_pc1",
+    "sat_v2_pc2",
+    "sat_v2_pc3",
+    "sat_v2_pc4",
+    "sat_v2_pc5",
+    "sat_v2_pc6",
+    "sat_v2_pc7",
+    "sat_v2_pc8",
+    "sat_v2_pc9",
+    "sat_v2_pc10",
+    "sat_v2_pc11",
+    "sat_v2_pc12",
+    "sat_v2_pc13",
+    "sat_v2_pc14",
+    "sat_v2_pc15",
+    "sat_v2_pc16",
+    "sat_v2_cnn_logit_tend_6h",
+    "sat_v2_cnn_logit_mean_12h"
+  ],
+  "bm1": {
+    "median_best_iteration": 62,
+    "mean_best_iteration": 70.0,
+    "fold_best_iterations": [
+      39,
+      76,
+      62,
+      61,
+      112
+    ],
+    "best_calibrator": "platt",
+    "oof_brier_isotonic": 0.0473996431193866,
+    "oof_brier_platt": 0.04719062728559957,
+    "oof_f1": 0.4493161705546209,
+    "pr_auc_raw": 0.4155662531250548,
+    "pr_auc_cal": 0.4155662531250548,
+    "pr_auc_iso": 0.403729350796187,
+    "pr_auc_platt": 0.4155662531250548,
+    "roc_auc_raw": 0.865102242376118,
+    "roc_auc_cal": 0.865102242376118,
+    "brier_score": 0.05275602205835753,
+    "brier_iso": 0.05261822005523051,
+    "brier_platt": 0.05275602205835753,
+    "bss": 0.21317177059001924,
+    "bss_iso": 0.21522701474792105,
+    "bss_platt": 0.21317177059001924,
+    "threshold": 0.2461905475943687,
+    "pod": 0.487012987012987,
+    "far": 0.5726495726495726,
+    "csi": 0.29469548133595286,
+    "f1": 0.4552352048558422
+  },
+  "bm2": {
+    "median_best_iteration": 153,
+    "mean_best_iteration": 190.6,
+    "fold_best_iterations": [
+      86,
+      128,
+      240,
+      153,
+      346
+    ],
+    "best_calibrator": "platt",
+    "oof_brier_isotonic": 0.04503973114872815,
+    "oof_brier_platt": 0.044794152443555876,
+    "oof_f1": 0.4854736842100332,
+    "pr_auc_raw": 0.467524912286673,
+    "pr_auc_cal": 0.467524912286673,
+    "pr_auc_iso": 0.444702789497029,
+    "pr_auc_platt": 0.467524912286673,
+    "roc_auc_raw": 0.890325692498507,
+    "roc_auc_cal": 0.890325692498507,
+    "brier_score": 0.04993831183040499,
+    "brier_iso": 0.050033039445678884,
+    "brier_platt": 0.04993831183040499,
+    "bss": 0.2551964317215547,
+    "bss_iso": 0.2537836193279338,
+    "bss_platt": 0.2551964317215547,
+    "threshold": 0.25781569588291703,
+    "pod": 0.5194805194805194,
+    "far": 0.556786703601108,
+    "csi": 0.3143418467583497,
+    "f1": 0.47832585949177875
+  },
+  "bm3": {
+    "median_best_iteration": 482,
+    "mean_best_iteration": 480.4,
+    "fold_best_iterations": [
+      482,
+      318,
+      329,
+      520,
+      753
+    ],
+    "best_calibrator": "platt",
+    "oof_brier_isotonic": 0.04461899706487339,
+    "oof_brier_platt": 0.04450991622353955,
+    "oof_f1": 0.4878468487841897,
+    "pr_auc_raw": 0.48139147405045946,
+    "pr_auc_cal": 0.48139147405045946,
+    "pr_auc_iso": 0.47240837747278175,
+    "pr_auc_platt": 0.48139147405045946,
+    "roc_auc_raw": 0.9006623114126904,
+    "roc_auc_cal": 0.9006623114126904,
+    "brier_score": 0.04871072234759699,
+    "brier_iso": 0.048799759541912006,
+    "brier_platt": 0.04871072234759699,
+    "bss": 0.27350528105313765,
+    "bss_iso": 0.2721773382852576,
+    "bss_platt": 0.27350528105313765,
+    "threshold": 0.26195239812710885,
+    "pod": 0.4967532467532468,
+    "far": 0.5203761755485894,
+    "csi": 0.3227848101265823,
+    "f1": 0.4880382775119617
+  },
+  "bm4": {
+    "median_best_iteration": 257,
+    "mean_best_iteration": 230.0,
+    "fold_best_iterations": [
+      139,
+      257,
+      152,
+      269,
+      333
+    ],
+    "best_calibrator": "platt",
+    "oof_brier_isotonic": 0.044246631909543865,
+    "oof_brier_platt": 0.04408338275531609,
+    "oof_f1": 0.49417792268231353,
+    "pr_auc_raw": 0.5015299532744378,
+    "pr_auc_cal": 0.5015299532744378,
+    "pr_auc_iso": 0.4943469536334042,
+    "pr_auc_platt": 0.5015299532744378,
+    "roc_auc_raw": 0.9071008577072245,
+    "roc_auc_cal": 0.9071008577072245,
+    "brier_score": 0.04763160673449345,
+    "brier_iso": 0.047533506536506655,
+    "brier_platt": 0.04763160673449345,
+    "bss": 0.28959972096840814,
+    "bss_iso": 0.29106283365346497,
+    "bss_platt": 0.28959972096840814,
+    "threshold": 0.3047717085159233,
+    "pod": 0.4805194805194805,
+    "far": 0.44981412639405205,
+    "csi": 0.34498834498834496,
+    "f1": 0.512998266897747
+  },
+  "bm5": {
+    "best_params": {
+      "learning_rate": 0.026519851413493625,
+      "num_leaves": 27,
+      "max_depth": 5,
+      "min_child_samples": 113,
+      "subsample": 0.7661364718368453,
+      "colsample_bytree": 0.765752258700552,
+      "reg_alpha": 1.5814483039696063,
+      "reg_lambda": 8.438995559196059,
+      "scale_pos_weight": 4.886698600857063
+    },
+    "median_best_iteration": 165,
+    "mean_best_iteration": 220.8,
+    "fold_best_iterations": [
+      135,
+      248,
+      127,
+      429,
+      165
+    ],
+    "best_calibrator": "platt",
+    "oof_brier_isotonic": 0.04355962900716499,
+    "oof_brier_platt": 0.043547502607655275,
+    "oof_f1": 0.49826829831397756,
+    "pr_auc_raw": 0.5106277255325535,
+    "pr_auc_cal": 0.5106277255325535,
+    "pr_auc_iso": 0.4927045132467217,
+    "pr_auc_platt": 0.5106277255325535,
+    "roc_auc_raw": 0.9099751940833295,
+    "roc_auc_cal": 0.9099751940833295,
+    "brier_score": 0.04708232979729507,
+    "brier_iso": 0.04730662147687594,
+    "brier_platt": 0.04708232979729507,
+    "bss": 0.29779189663080863,
+    "bss_iso": 0.2944467045895893,
+    "bss_platt": 0.29779189663080863,
+    "threshold": 0.3021494613283723,
+    "pod": 0.512987012987013,
+    "far": 0.468013468013468,
+    "csi": 0.3534675615212528,
+    "f1": 0.5223140495867769
+  },
+  "stratified": {
+    "finalized_main_2020_2024": {
+      "n_storms": 131,
+      "bm1": {
+        "n_rows": 3036,
+        "n_pos": 225,
+        "ri_rate": 0.0741106719367589,
+        "pr_auc": 0.4228491784355542,
+        "roc_auc": 0.8554021898098739,
+        "brier": 0.05418206008319591,
+        "bss": 0.21149706857564998,
+        "pod": 0.48,
+        "far": 0.5404255319148936,
+        "csi": 0.3068181818181818,
+        "f1": 0.46956521739130436
+      },
+      "bm2": {
+        "n_rows": 3036,
+        "n_pos": 225,
+        "ri_rate": 0.0741106719367589,
+        "pr_auc": 0.4773747783128502,
+        "roc_auc": 0.885333017115301,
+        "brier": 0.05116963055787908,
+        "bss": 0.25533647792579894,
+        "pod": 0.47555555555555556,
+        "far": 0.5446808510638298,
+        "csi": 0.3031161473087819,
+        "f1": 0.4652173913043478
+      },
+      "bm3": {
+        "n_rows": 3036,
+        "n_pos": 225,
+        "ri_rate": 0.0741106719367589,
+        "pr_auc": 0.48702973822158613,
+        "roc_auc": 0.8993430570378276,
+        "brier": 0.0502458956407566,
+        "bss": 0.268779445743776,
+        "pod": 0.4711111111111111,
+        "far": 0.511520737327189,
+        "csi": 0.31547619047619047,
+        "f1": 0.4796380090497738
+      },
+      "bm4": {
+        "n_rows": 3036,
+        "n_pos": 225,
+        "ri_rate": 0.0741106719367589,
+        "pr_auc": 0.49219758815193965,
+        "roc_auc": 0.904171706391557,
+        "brier": 0.0496724801028035,
+        "bss": 0.27712427116949867,
+        "pod": 0.4444444444444444,
+        "far": 0.4444444444444444,
+        "csi": 0.32786885245901637,
+        "f1": 0.49382716049382713
+      },
+      "bm5": {
+        "n_rows": 3036,
+        "n_pos": 225,
+        "ri_rate": 0.0741106719367589,
+        "pr_auc": 0.49903268379849164,
+        "roc_auc": 0.9094177635479663,
+        "brier": 0.04888726991581475,
+        "bss": 0.288551310548847,
+        "pod": 0.47555555555555556,
+        "far": 0.44559585492227977,
+        "csi": 0.3440514469453376,
+        "f1": 0.5119617224880383
+      }
+    },
+    "provisional_2025_2026": {
+      "n_storms": 65,
+      "bm1": {
+        "n_rows": 1230,
+        "n_pos": 83,
+        "ri_rate": 0.06747967479674796,
+        "pr_auc": 0.41791466907333247,
+        "roc_auc": 0.8954632829487086,
+        "brier": 0.04923614283607354,
+        "bss": 0.21768496512558044,
+        "pod": 0.5060240963855421,
+        "far": 0.6379310344827587,
+        "csi": 0.267515923566879,
+        "f1": 0.4221105527638191
+      },
+      "bm2": {
+        "n_rows": 1230,
+        "n_pos": 83,
+        "ri_rate": 0.06747967479674796,
+        "pr_auc": 0.4601134130914446,
+        "roc_auc": 0.9063035052152814,
+        "brier": 0.046899056825029935,
+        "bss": 0.2548190178543116,
+        "pod": 0.6385542168674698,
+        "far": 0.5793650793650794,
+        "csi": 0.33974358974358976,
+        "f1": 0.507177033492823
+      },
+      "bm3": {
+        "n_rows": 1230,
+        "n_pos": 83,
+        "ri_rate": 0.06747967479674796,
+        "pr_auc": 0.47941122690030824,
+        "roc_auc": 0.9064085461287172,
+        "brier": 0.04492146534106643,
+        "bss": 0.28624104772158143,
+        "pod": 0.5662650602409639,
+        "far": 0.5392156862745098,
+        "csi": 0.34057971014492755,
+        "f1": 0.5081081081081081
+      },
+      "bm4": {
+        "n_rows": 1230,
+        "n_pos": 83,
+        "ri_rate": 0.06747967479674796,
+        "pr_auc": 0.5417711112728062,
+        "roc_auc": 0.9151899664919486,
+        "brier": 0.04259413393271356,
+        "bss": 0.323220109179579,
+        "pod": 0.5783132530120482,
+        "far": 0.4606741573033708,
+        "csi": 0.3870967741935484,
+        "f1": 0.5581395348837209
+      },
+      "bm5": {
+        "n_rows": 1230,
+        "n_pos": 83,
+        "ri_rate": 0.06747967479674796,
+        "pr_auc": 0.5755354195345811,
+        "roc_auc": 0.9141185491749036,
+        "brier": 0.04262720930963185,
+        "bss": 0.3226945731981463,
+        "pod": 0.6144578313253012,
+        "far": 0.5096153846153846,
+        "csi": 0.375,
+        "f1": 0.5454545454545454
+      }
+    }
+  },
+  "storm_block_bootstrap": {
+    "bm5_vs_bm4_all": {
+      "n_storms": 196,
+      "n_boot": 10000,
+      "point_delta": 0.0090977722581157,
+      "boot_mean_delta": 0.010094290007926873,
+      "ci_low": -0.018910621531613277,
+      "ci_high": 0.03955795502916361,
+      "p_value_one_sided": 0.2521,
+      "p_value_two_sided": 0.5042
+    },
+    "bm5_vs_bm3_all": {
+      "n_storms": 196,
+      "n_boot": 10000,
+      "point_delta": 0.029236251482094078,
+      "boot_mean_delta": 0.029566580502615805,
+      "ci_low": -0.00742348298119337,
+      "ci_high": 0.0670967389600742,
+      "p_value_one_sided": 0.0582,
+      "p_value_two_sided": 0.1164
+    },
+    "bm5_vs_bm2_all": {
+      "n_storms": 196,
+      "n_boot": 10000,
+      "point_delta": 0.043102813245880556,
+      "boot_mean_delta": 0.044299882219911046,
+      "ci_low": 0.0010402329003041172,
+      "ci_high": 0.08891628780183587,
+      "p_value_one_sided": 0.0234,
+      "p_value_two_sided": 0.0468
+    },
+    "bm5_vs_bm1_all": {
+      "n_storms": 196,
+      "n_boot": 10000,
+      "point_delta": 0.09506147240749874,
+      "boot_mean_delta": 0.09478452595494727,
+      "ci_low": 0.037247978410341616,
+      "ci_high": 0.15622665149516793,
+      "p_value_one_sided": 0.0003,
+      "p_value_two_sided": 0.0006
+    },
+    "bm5_vs_bm4_finalized": {
+      "n_storms": 131,
+      "n_boot": 10000,
+      "point_delta": 0.006835095646551992,
+      "boot_mean_delta": 0.008690883791844916,
+      "ci_low": -0.023317552564557316,
+      "ci_high": 0.04253070325466565,
+      "p_value_one_sided": 0.3096,
+      "p_value_two_sided": 0.6192
+    },
+    "bm5_vs_bm3_finalized": {
+      "n_storms": 131,
+      "n_boot": 10000,
+      "point_delta": 0.01200294557690551,
+      "boot_mean_delta": 0.01270277360383784,
+      "ci_low": -0.026249818647380806,
+      "ci_high": 0.052181974334500815,
+      "p_value_one_sided": 0.2633,
+      "p_value_two_sided": 0.5266
+    },
+    "bm5_vs_bm2_finalized": {
+      "n_storms": 131,
+      "n_boot": 10000,
+      "point_delta": 0.02165790548564145,
+      "boot_mean_delta": 0.024210304802832205,
+      "ci_low": -0.025695265824582876,
+      "ci_high": 0.07669722515443632,
+      "p_value_one_sided": 0.1754,
+      "p_value_two_sided": 0.3508
+    }
+  },
+  "ships_comparison": {
+    "n_train_1990_2019": 19394,
+    "n_test_2020_2021": 921,
+    "n_storms_test": 51,
+    "ships_lgbm": {
+      "n_rows": 921,
+      "n_pos": 84,
+      "ri_rate": 0.09120521172638436,
+      "pr_auc": 0.47258584634638,
+      "roc_auc": 0.8688769414575866,
+      "brier": 0.06290677830040851,
+      "bss": 0.24201332435903622,
+      "pod": 0.5119047619047619,
+      "far": 0.5274725274725275,
+      "csi": 0.32575757575757575,
+      "f1": 0.49142857142857144
+    },
+    "bm4_on_same_rows": {
+      "n_rows": 921,
+      "n_pos": 84,
+      "ri_rate": 0.09120521172638436,
+      "pr_auc": 0.5895260633921791,
+      "roc_auc": 0.9011492291062184,
+      "brier": 0.05474884387133444,
+      "bss": 0.3403112465393979,
+      "pod": 0.5476190476190477,
+      "far": 0.425,
+      "csi": 0.3898305084745763,
+      "f1": 0.5609756097560976
+    },
+    "bootstrap_bm4_vs_ships": {
+      "n_storms": 51,
+      "n_boot": 10000,
+      "point_delta": 0.11694021704579904,
+      "boot_mean_delta": 0.1164080570184542,
+      "ci_low": 0.015276193937699748,
+      "ci_high": 0.22304645304678433,
+      "p_value_one_sided": 0.0114,
+      "p_value_two_sided": 0.0228
+    }
+  },
+  "bm5_shap_category_shares": {
+    "ERA5 Physics (MPI/Vent/Shear/Div/Vor)": 34.10045226555566,
+    "Track/Motion": 27.962148444077016,
+    "TemporalResNet18 (GPU 8-ch OOF)": 20.430101934612505,
+    "GridSat IR & Shear-Rel Quadrants": 6.924102543056117,
+    "GODAS Ocean & Speed Coupling": 3.9133626804600308,
+    "Causal Tendencies": 3.8663878199289194,
+    "TC-PRIMED PMW (89/37 GHz)": 2.8034443123097494
+  },
+  "bm5_shap_attribution": [
+    {
+      "rank": 1,
+      "feature": "era5_pot_gap_kt",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.4383202262730207,
+      "pct_contribution": 12.167171262811788
+    },
+    {
+      "rank": 2,
+      "feature": "sat_v2_cnn_logit_mean_12h",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.26630047795407097,
+      "pct_contribution": 7.392137821670156
+    },
+    {
+      "rank": 3,
+      "feature": "sat_v2_cnn_logit",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.23631720947781762,
+      "pct_contribution": 6.5598432098714134
+    },
+    {
+      "rank": 4,
+      "feature": "era5_shear_850_200",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.2343699835991147,
+      "pct_contribution": 6.505790877048424
+    },
+    {
+      "rank": 5,
+      "feature": "dv_past_12h",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.21006292130047707,
+      "pct_contribution": 5.8310600018659855
+    },
+    {
+      "rank": 6,
+      "feature": "dv_past_6h",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.19964812980969132,
+      "pct_contribution": 5.541959604167398
+    },
+    {
+      "rank": 7,
+      "feature": "era5_vent_index",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.19222988845092917,
+      "pct_contribution": 5.3360393484484385
+    },
+    {
+      "rank": 8,
+      "feature": "DIST2LAND",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.18134544617640125,
+      "pct_contribution": 5.033902085971574
+    },
+    {
+      "rank": 9,
+      "feature": "USA_WIND",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.16448788780850465,
+      "pct_contribution": 4.5659592728391365
+    },
+    {
+      "rank": 10,
+      "feature": "sat_v2_pc1",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.14880075400329376,
+      "pct_contribution": 4.130505848173861
+    },
+    {
+      "rank": 11,
+      "feature": "era5_vmpi_kt",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.10592103321923137,
+      "pct_contribution": 2.940223321361454
+    },
+    {
+      "rank": 12,
+      "feature": "irwin_mean_100km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.10255197068094865,
+      "pct_contribution": 2.8467027433882253
+    },
+    {
+      "rank": 13,
+      "feature": "LON",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.0839947626992367,
+      "pct_contribution": 2.331579976654508
+    },
+    {
+      "rank": 14,
+      "feature": "era5_vor_850",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.06450347455274091,
+      "pct_contribution": 1.7905284193770457
+    },
+    {
+      "rank": 15,
+      "feature": "USA_PRES",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.06423920308202594,
+      "pct_contribution": 1.7831926040271482
+    },
+    {
+      "rank": 16,
+      "feature": "LAT",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.058429886854499485,
+      "pct_contribution": 1.6219339140936402
+    },
+    {
+      "rank": 17,
+      "feature": "pmw_tb37v_mean_100km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.05165589133597927,
+      "pct_contribution": 1.4338970436344225
+    },
+    {
+      "rank": 18,
+      "feature": "era5_sst_c",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.051117333271976526,
+      "pct_contribution": 1.4189474068006245
+    },
+    {
+      "rank": 19,
+      "feature": "irwin_ul_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.04914221906634239,
+      "pct_contribution": 1.3641209320839545
+    },
+    {
+      "rank": 20,
+      "feature": "era5_rh_700",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.04387188723670861,
+      "pct_contribution": 1.2178237134311691
+    },
+    {
+      "rank": 21,
+      "feature": "godas_tchp_kj",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.03838301399967478,
+      "pct_contribution": 1.065460083573814
+    },
+    {
+      "rank": 22,
+      "feature": "godas_t100_c",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.03499111037107999,
+      "pct_contribution": 0.9713054681069945
+    },
+    {
+      "rank": 23,
+      "feature": "irwin_mean_tend_6h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.03263937868077911,
+      "pct_contribution": 0.9060246060227299
+    },
+    {
+      "rank": 24,
+      "feature": "sst_tend_12h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.02954689947798132,
+      "pct_contribution": 0.8201816039622056
+    },
+    {
+      "rank": 25,
+      "feature": "irwin_up_minus_down_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.027848430571621077,
+      "pct_contribution": 0.7730344251884532
+    },
+    {
+      "rank": 26,
+      "feature": "irwin_mean_tend_12h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.02655361193684766,
+      "pct_contribution": 0.7370920270529053
+    },
+    {
+      "rank": 27,
+      "feature": "godas_z26_m",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.02524210764856782,
+      "pct_contribution": 0.7006864579485642
+    },
+    {
+      "rank": 28,
+      "feature": "era5_t_outflow_c",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.024687661053773235,
+      "pct_contribution": 0.6852957771846184
+    },
+    {
+      "rank": 29,
+      "feature": "sat_v2_pc14",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.023565292850514247,
+      "pct_contribution": 0.6541403676679233
+    },
+    {
+      "rank": 30,
+      "feature": "STORM_DIR",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.023085290866601604,
+      "pct_contribution": 0.6408161677002111
+    },
+    {
+      "rank": 31,
+      "feature": "irwin_dl_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.022074612873048613,
+      "pct_contribution": 0.61276112597039
+    },
+    {
+      "rank": 32,
+      "feature": "era5_div_200",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.020568546735471878,
+      "pct_contribution": 0.5709547854671717
+    },
+    {
+      "rank": 33,
+      "feature": "godas_z26_speed_prod",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.020016257739088366,
+      "pct_contribution": 0.5556239966904316
+    },
+    {
+      "rank": 34,
+      "feature": "shear_tend_24h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.01983494153110756,
+      "pct_contribution": 0.5505909062168655
+    },
+    {
+      "rank": 35,
+      "feature": "irwin_azimuthal_sym_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.016995524716455906,
+      "pct_contribution": 0.47177257067226036
+    },
+    {
+      "rank": 36,
+      "feature": "era5_shear_dir_deg",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.015953990108289146,
+      "pct_contribution": 0.44286099143380403
+    },
+    {
+      "rank": 37,
+      "feature": "irwin_min_100km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.015698985745916688,
+      "pct_contribution": 0.4357824183637645
+    },
+    {
+      "rank": 38,
+      "feature": "irwin_sym_tend_6h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.014437005072465292,
+      "pct_contribution": 0.40075155721733513
+    },
+    {
+      "rank": 39,
+      "feature": "pmw_pct89_mean_100km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.014065843168445924,
+      "pct_contribution": 0.3904486093227471
+    },
+    {
+      "rank": 40,
+      "feature": "abs_lat",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.013918228676718911,
+      "pct_contribution": 0.38635103249635455
+    },
+    {
+      "rank": 41,
+      "feature": "era5_sst_anom",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.013094801024923313,
+      "pct_contribution": 0.3634938046948442
+    },
+    {
+      "rank": 42,
+      "feature": "godas_tchp_speed_ratio",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.013056015824473676,
+      "pct_contribution": 0.3624171804643227
+    },
+    {
+      "rank": 43,
+      "feature": "shear_tend_12h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.011763933928250325,
+      "pct_contribution": 0.32655075045582965
+    },
+    {
+      "rank": 44,
+      "feature": "era5_shear_u",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.011201371884122627,
+      "pct_contribution": 0.310934795894345
+    },
+    {
+      "rank": 45,
+      "feature": "pmw_pct37_min_100km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.011095975521608839,
+      "pct_contribution": 0.3080091367156971
+    },
+    {
+      "rank": 46,
+      "feature": "godas_sst_diff_c",
+      "category": "GODAS Ocean & Speed Coupling",
+      "mean_abs_shap": 0.009289703611093145,
+      "pct_contribution": 0.2578694936759038
+    },
+    {
+      "rank": 47,
+      "feature": "pmw_hours_since_overpass",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.008330129147270033,
+      "pct_contribution": 0.2312330161853937
+    },
+    {
+      "rank": 48,
+      "feature": "sat_v2_pc10",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.007404574658882533,
+      "pct_contribution": 0.20554088678258498
+    },
+    {
+      "rank": 49,
+      "feature": "sat_v2_pc2",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.007000787406688076,
+      "pct_contribution": 0.19433230374966337
+    },
+    {
+      "rank": 50,
+      "feature": "era5_shear_v",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.0069723501269772035,
+      "pct_contribution": 0.19354292367602938
+    },
+    {
+      "rank": 51,
+      "feature": "pmw_pct89_p10_150km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.006592195767736161,
+      "pct_contribution": 0.18299035749737172
+    },
+    {
+      "rank": 52,
+      "feature": "pmw_pct89_sym_150km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.006194193584668476,
+      "pct_contribution": 0.17194236008795907
+    },
+    {
+      "rank": 53,
+      "feature": "irwin_pct_cold_210K_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.006147816191339987,
+      "pct_contribution": 0.17065498694492953
+    },
+    {
+      "rank": 54,
+      "feature": "irwin_dr_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.0060597355500285645,
+      "pct_contribution": 0.16820998855439934
+    },
+    {
+      "rank": 55,
+      "feature": "era5_chi_m",
+      "category": "ERA5 Physics (MPI/Vent/Shear/Div/Vor)",
+      "mean_abs_shap": 0.005650307977464078,
+      "pct_contribution": 0.15684483792590315
+    },
+    {
+      "rank": 56,
+      "feature": "sat_v2_pc9",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.005372701693198602,
+      "pct_contribution": 0.1491388663511692
+    },
+    {
+      "rank": 57,
+      "feature": "month",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.005328302880923914,
+      "pct_contribution": 0.1479064159178299
+    },
+    {
+      "rank": 58,
+      "feature": "sat_v2_pc12",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.005244154179211527,
+      "pct_contribution": 0.14557056280426597
+    },
+    {
+      "rank": 59,
+      "feature": "sat_v2_cnn_logit_tend_6h",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.005113188393883871,
+      "pct_contribution": 0.14193513134539992
+    },
+    {
+      "rank": 60,
+      "feature": "sat_v2_pc16",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.005055176485402582,
+      "pct_contribution": 0.14032479994049057
+    },
+    {
+      "rank": 61,
+      "feature": "sat_v2_pc11",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.004348661880487285,
+      "pct_contribution": 0.12071291875769577
+    },
+    {
+      "rank": 62,
+      "feature": "sat_v2_pc6",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.0040444361961944515,
+      "pct_contribution": 0.11226802896830378
+    },
+    {
+      "rank": 63,
+      "feature": "sat_v2_pc5",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.003740900229275655,
+      "pct_contribution": 0.10384228479189024
+    },
+    {
+      "rank": 64,
+      "feature": "sat_v2_pc8",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.003684683626273175,
+      "pct_contribution": 0.10228178861684349
+    },
+    {
+      "rank": 65,
+      "feature": "pmw_pct89_min_100km",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.003059364707518248,
+      "pct_contribution": 0.08492378886615805
+    },
+    {
+      "rank": 66,
+      "feature": "sat_v2_pc13",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.0029859163700047754,
+      "pct_contribution": 0.08288496325892131
+    },
+    {
+      "rank": 67,
+      "feature": "irwin_ur_200km",
+      "category": "GridSat IR & Shear-Rel Quadrants",
+      "mean_abs_shap": 0.0029202931375973025,
+      "pct_contribution": 0.08106335188974008
+    },
+    {
+      "rank": 68,
+      "feature": "STORM_SPEED",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.002791468952961539,
+      "pct_contribution": 0.07748736834322882
+    },
+    {
+      "rank": 69,
+      "feature": "rh_tend_12h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.0025944494751390466,
+      "pct_contribution": 0.07201837653064733
+    },
+    {
+      "rank": 70,
+      "feature": "sat_v2_pc7",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.001953472783937663,
+      "pct_contribution": 0.05422573838654329
+    },
+    {
+      "rank": 71,
+      "feature": "sat_v2_pc3",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.0019455600945814167,
+      "pct_contribution": 0.054006092929235756
+    },
+    {
+      "rank": 72,
+      "feature": "dv_accel_6h",
+      "category": "Causal Tendencies",
+      "mean_abs_shap": 0.001915727919735427,
+      "pct_contribution": 0.05317799247040087
+    },
+    {
+      "rank": 73,
+      "feature": "sat_v2_pc15",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.0018748660751989397,
+      "pct_contribution": 0.05204372343422786
+    },
+    {
+      "rank": 74,
+      "feature": "sat_v2_pc4",
+      "category": "TemporalResNet18 (GPU 8-ch OOF)",
+      "mean_abs_shap": 0.0012380506772654185,
+      "pct_contribution": 0.03436659711191535
+    },
+    {
+      "rank": 75,
+      "feature": "pmw_valid_12h",
+      "category": "TC-PRIMED PMW (89/37 GHz)",
+      "mean_abs_shap": 0.0,
+      "pct_contribution": 0.0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "arch": "tiny",
+  "device": "cpu",
+  "smoke_season": 0,
+  "train_rows": 32612,
+  "train_valid_sat": 31917,
+  "test_rows": 4266,
+  "test_valid_sat": 4226,
+  "oof_all": {
+    "pr_auc": 0.19334284412169844,
+    "roc_auc": 0.7918618386525301
+  },
+  "oof_sat_valid_only": {
+    "pr_auc": 0.1953428351261393,
+    "roc_auc": 0.7993840522695574
+  },
+  "test_all": {
+    "pr_auc": 0.24094165276382204,
+    "roc_auc": 0.8074768839043724
+  },
+  "test_sat_valid_only": {
+    "pr_auc": 0.24179585533541262,
+    "roc_auc": 0.8085650927037482
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "val_rows": 6441,
+      "val_pos": 366,
+      "val_pr_auc": 0.20077528116061535,
+      "val_roc_auc": 0.808419798061571,
+      "elapsed_sec": 555.3
+    },
+    {
+      "fold": 1,
+      "val_rows": 6544,
+      "val_pos": 393,
+      "val_pr_auc": 0.15368948189390583,
+      "val_roc_auc": 0.7740351700193145,
+      "elapsed_sec": 565.3
+    },
+    {
+      "fold": 2,
+      "val_rows": 6536,
+      "val_pos": 450,
+      "val_pr_auc": 0.2317390347151799,
+      "val_roc_auc": 0.7904540475408041,
+      "elapsed_sec": 545.6
+    },
+    {
+      "fold": 3,
+      "val_rows": 6547,
+      "val_pos": 448,
+      "val_pr_auc": 0.26062308282254587,
+      "val_roc_auc": 0.8133143167498184,
+      "elapsed_sec": 446.6
+    },
+    {
+      "fold": 4,
+      "val_rows": 6544,
+      "val_pos": 439,
+      "val_pr_auc": 0.23227899899894783,
+      "val_roc_auc": 0.8001145481783296,
+      "elapsed_sec": 310.3
+    }
+  ]
+}

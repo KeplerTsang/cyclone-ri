@@ -1,0 +1,29 @@
+# Core scientific computing
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+pyarrow>=14.0.0
+
+# Machine learning, GBDT ensemble & explainability
+scikit-learn>=1.4.0
+lightgbm>=4.1.0
+xgboost>=2.0.0
+catboost>=1.2.0
+optuna>=3.5.0
+shap>=0.44.0
+
+# Deep learning (install CUDA wheel on GPU / Colab)
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Cloud meteorological & satellite data ingestion
+xarray>=2024.1.0
+zarr>=2.16.0
+gcsfs>=2024.2.0
+s3fs>=2024.2.0
+h5py>=3.10.0
+netCDF4>=1.6.5
+requests>=2.31.0
+
+# Publication visualization
+matplotlib>=3.8.0

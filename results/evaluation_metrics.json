@@ -1,0 +1,519 @@
+{
+  "train_rows": 32612,
+  "test_rows": 4266,
+  "train_ri_rate": 0.06427082055685024,
+  "test_ri_rate": 0.07219878105954056,
+  "bs_clim": 0.06704896963078931,
+  "benchmark_1": {
+    "study": "ri_lgbm_WP",
+    "best_params": {
+      "learning_rate": 0.07308649629721008,
+      "num_leaves": 23,
+      "max_depth": 4,
+      "min_child_samples": 84,
+      "subsample": 0.6694428205390783,
+      "colsample_bytree": 0.7219265616746302,
+      "reg_alpha": 0.00019215880432179187,
+      "reg_lambda": 0.46634096024042376,
+      "scale_pos_weight": 5.908719199714854
+    },
+    "oof_f1": 0.4214573416326284,
+    "pr_auc_raw": 0.40099481225995887,
+    "pr_auc_cal": 0.39255732289597917,
+    "roc_auc_raw": 0.8552791321866613,
+    "roc_auc_cal": 0.8547270692925064,
+    "brier_score": 0.053929925981234826,
+    "bss": 0.19566361305469093,
+    "threshold": 0.20408163265306123,
+    "pod": 0.5097402597402597,
+    "far": 0.6541850220264317,
+    "csi": 0.25950413223140495,
+    "f1": 0.4120734908136483,
+    "tp": 157,
+    "fp": 297,
+    "fn": 151,
+    "tn": 3661
+  },
+  "benchmark_2": {
+    "study": "ri_lgbm_WP_enriched",
+    "best_params": {
+      "learning_rate": 0.01925079924271258,
+      "num_leaves": 22,
+      "max_depth": 5,
+      "min_child_samples": 80,
+      "subsample": 0.644879110169103,
+      "colsample_bytree": 0.8414528073843344,
+      "reg_alpha": 0.00013607374824316384,
+      "reg_lambda": 0.20009234263076586,
+      "scale_pos_weight": 3.4788521148290292
+    },
+    "oof_f1": 0.4770287677109691,
+    "pr_auc_raw": 0.46294897718150024,
+    "pr_auc_cal": 0.4530647640715483,
+    "roc_auc_raw": 0.8903330752118018,
+    "roc_auc_cal": 0.8902448928030029,
+    "brier_score": 0.049898704115402766,
+    "bss": 0.2557871598896433,
+    "threshold": 0.25,
+    "pod": 0.538961038961039,
+    "far": 0.553763440860215,
+    "csi": 0.3229571984435798,
+    "f1": 0.48823529411764705,
+    "tp": 166,
+    "fp": 206,
+    "fn": 142,
+    "tn": 3752
+  },
+  "bootstrap_delta_prauc_calibrated": {
+    "point_delta": 0.06050744117556911,
+    "boot_mean_delta": 0.060291966643979095,
+    "ci_low": 0.02192855383899577,
+    "ci_high": 0.0993209552577629,
+    "p_value_one_sided": 0.001
+  },
+  "bootstrap_delta_prauc_raw": {
+    "point_delta": 0.06195416492154138,
+    "boot_mean_delta": 0.06151798398531047,
+    "ci_low": 0.022552335630084783,
+    "ci_high": 0.10059990149026735,
+    "p_value_one_sided": 0.001
+  },
+  "shap_attribution": [
+    {
+      "rank": 1,
+      "feature": "USA_WIND",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.7950384322978474,
+      "pct_contribution": 16.794545428581195
+    },
+    {
+      "rank": 2,
+      "feature": "era5_sst_c",
+      "category": "ERA5",
+      "mean_abs_shap": 0.6646402312190397,
+      "pct_contribution": 14.039988638799658
+    },
+    {
+      "rank": 3,
+      "feature": "era5_shear_850_200",
+      "category": "ERA5",
+      "mean_abs_shap": 0.5867856876969809,
+      "pct_contribution": 12.395374221577596
+    },
+    {
+      "rank": 4,
+      "feature": "LAT",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.41704274141242276,
+      "pct_contribution": 8.809691433491643
+    },
+    {
+      "rank": 5,
+      "feature": "dv_past_12h",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.4075495123951104,
+      "pct_contribution": 8.609154629837542
+    },
+    {
+      "rank": 6,
+      "feature": "DIST2LAND",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.31764389430630496,
+      "pct_contribution": 6.709970985453109
+    },
+    {
+      "rank": 7,
+      "feature": "USA_PRES",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.27388390063245827,
+      "pct_contribution": 5.7855764255753845
+    },
+    {
+      "rank": 8,
+      "feature": "LON",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.2687276199780502,
+      "pct_contribution": 5.676654156946579
+    },
+    {
+      "rank": 9,
+      "feature": "dv_past_6h",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.252135326702342,
+      "pct_contribution": 5.326155348508061
+    },
+    {
+      "rank": 10,
+      "feature": "era5_rh_700",
+      "category": "ERA5",
+      "mean_abs_shap": 0.21695490822047317,
+      "pct_contribution": 4.582997392379349
+    },
+    {
+      "rank": 11,
+      "feature": "month",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.154225205425333,
+      "pct_contribution": 3.2578830324741705
+    },
+    {
+      "rank": 12,
+      "feature": "STORM_DIR",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.14024296699749028,
+      "pct_contribution": 2.962519526849722
+    },
+    {
+      "rank": 13,
+      "feature": "era5_sst_anom",
+      "category": "ERA5",
+      "mean_abs_shap": 0.11345576018652892,
+      "pct_contribution": 2.396661395449414
+    },
+    {
+      "rank": 14,
+      "feature": "STORM_SPEED",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.07663068806584229,
+      "pct_contribution": 1.618761458141786
+    },
+    {
+      "rank": 15,
+      "feature": "abs_lat",
+      "category": "Track/Motion",
+      "mean_abs_shap": 0.04895173591491872,
+      "pct_contribution": 1.0340659259136522
+    }
+  ],
+  "three_way_comparison": {
+    "benchmark_1_early_stopped": {
+      "median_best_iteration": 62,
+      "mean_best_iteration": 70.0,
+      "fold_best_iterations": [
+        39,
+        76,
+        62,
+        61,
+        112
+      ],
+      "best_calibrator": "platt",
+      "oof_brier_isotonic": 0.0473996431193866,
+      "oof_brier_platt": 0.04719062728559957,
+      "oof_f1": 0.4493161705546209,
+      "pr_auc_raw": 0.4155662531250548,
+      "pr_auc_cal": 0.4155662531250548,
+      "pr_auc_iso": 0.403729350796187,
+      "pr_auc_platt": 0.4155662531250548,
+      "roc_auc_raw": 0.865102242376118,
+      "roc_auc_cal": 0.865102242376118,
+      "brier_score": 0.05275602205835753,
+      "brier_iso": 0.05261822005523051,
+      "brier_platt": 0.05275602205835753,
+      "bss": 0.21317177059001924,
+      "bss_iso": 0.21522701474792105,
+      "bss_platt": 0.21317177059001924,
+      "threshold": 0.2461905475943687,
+      "pod": 0.487012987012987,
+      "far": 0.5726495726495726,
+      "csi": 0.29469548133595286,
+      "f1": 0.4552352048558422
+    },
+    "benchmark_2_early_stopped": {
+      "median_best_iteration": 153,
+      "mean_best_iteration": 190.6,
+      "fold_best_iterations": [
+        86,
+        128,
+        240,
+        153,
+        346
+      ],
+      "best_calibrator": "platt",
+      "oof_brier_isotonic": 0.04503973114872815,
+      "oof_brier_platt": 0.044794152443555876,
+      "oof_f1": 0.4854736842100332,
+      "pr_auc_raw": 0.467524912286673,
+      "pr_auc_cal": 0.467524912286673,
+      "pr_auc_iso": 0.444702789497029,
+      "pr_auc_platt": 0.467524912286673,
+      "roc_auc_raw": 0.890325692498507,
+      "roc_auc_cal": 0.890325692498507,
+      "brier_score": 0.04993831183040499,
+      "brier_iso": 0.050033039445678884,
+      "brier_platt": 0.04993831183040499,
+      "bss": 0.2551964317215547,
+      "bss_iso": 0.2537836193279338,
+      "bss_platt": 0.2551964317215547,
+      "threshold": 0.25781569588291703,
+      "pod": 0.5194805194805194,
+      "far": 0.556786703601108,
+      "csi": 0.3143418467583497,
+      "f1": 0.47832585949177875
+    },
+    "benchmark_3": {
+      "best_params": {
+        "learning_rate": 0.009607287776367553,
+        "num_leaves": 53,
+        "max_depth": 5,
+        "min_child_samples": 52,
+        "subsample": 0.9772355542587657,
+        "colsample_bytree": 0.8496511536163527,
+        "reg_alpha": 0.061518097047754225,
+        "reg_lambda": 3.137264634120063,
+        "scale_pos_weight": 1.8477040793513317
+      },
+      "median_best_iteration": 482,
+      "mean_best_iteration": 480.4,
+      "fold_best_iterations": [
+        482,
+        318,
+        329,
+        520,
+        753
+      ],
+      "best_calibrator": "platt",
+      "oof_brier_isotonic": 0.04461899706487339,
+      "oof_brier_platt": 0.04450991622353955,
+      "oof_f1": 0.4878468487841897,
+      "pr_auc_raw": 0.48139147405045946,
+      "pr_auc_cal": 0.48139147405045946,
+      "pr_auc_iso": 0.47240837747278175,
+      "pr_auc_platt": 0.48139147405045946,
+      "roc_auc_raw": 0.9006623114126904,
+      "roc_auc_cal": 0.9006623114126904,
+      "brier_score": 0.04871072234759699,
+      "brier_iso": 0.048799759541912006,
+      "brier_platt": 0.04871072234759699,
+      "bss": 0.27350528105313765,
+      "bss_iso": 0.2721773382852576,
+      "bss_platt": 0.27350528105313765,
+      "threshold": 0.26195239812710885,
+      "pod": 0.4967532467532468,
+      "far": 0.5203761755485894,
+      "csi": 0.3227848101265823,
+      "f1": 0.4880382775119617
+    },
+    "storm_block_bootstrap": {
+      "bm3_vs_bm2_raw": {
+        "n_storms": 196,
+        "n_boot": 10000,
+        "point_delta": 0.013866561763786478,
+        "boot_mean_delta": 0.01473330171729524,
+        "ci_low": -0.01289651492759445,
+        "ci_high": 0.043419591144826686,
+        "p_value_one_sided": 0.1487,
+        "p_value_two_sided": 0.2974
+      },
+      "bm3_vs_bm2_cal": {
+        "n_storms": 196,
+        "n_boot": 10000,
+        "point_delta": 0.013866561763786478,
+        "boot_mean_delta": 0.01473330171729524,
+        "ci_low": -0.01289651492759445,
+        "ci_high": 0.043419591144826686,
+        "p_value_one_sided": 0.1487,
+        "p_value_two_sided": 0.2974
+      },
+      "bm3_vs_bm1_raw": {
+        "n_storms": 196,
+        "n_boot": 10000,
+        "point_delta": 0.06582522092540466,
+        "boot_mean_delta": 0.06521794545233146,
+        "ci_low": 0.019944969891868173,
+        "ci_high": 0.11118732290788093,
+        "p_value_one_sided": 0.0014,
+        "p_value_two_sided": 0.0028
+      },
+      "bm3_vs_bm1_cal": {
+        "n_storms": 196,
+        "n_boot": 10000,
+        "point_delta": 0.06582522092540466,
+        "boot_mean_delta": 0.06521794545233146,
+        "ci_low": 0.019944969891868173,
+        "ci_high": 0.11118732290788093,
+        "p_value_one_sided": 0.0014,
+        "p_value_two_sided": 0.0028
+      },
+      "bm2_vs_bm1_raw": {
+        "n_storms": 196,
+        "n_boot": 10000,
+        "point_delta": 0.05195865916161818,
+        "boot_mean_delta": 0.050484643735036215,
+        "ci_low": 0.014336231146533351,
+        "ci_high": 0.08580485164094956,
+        "p_value_one_sided": 0.0038,
+        "p_value_two_sided": 0.0076
+      }
+    },
+    "bm3_shap_attribution": [
+      {
+        "rank": 1,
+        "feature": "dv_past_12h",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.38709823350037426,
+        "pct_contribution": 11.987364635467804
+      },
+      {
+        "rank": 2,
+        "feature": "USA_WIND",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.37528345640969224,
+        "pct_contribution": 11.621493575318313
+      },
+      {
+        "rank": 3,
+        "feature": "era5_shear_850_200",
+        "category": "ERA5",
+        "mean_abs_shap": 0.3567990298243064,
+        "pct_contribution": 11.049081865885027
+      },
+      {
+        "rank": 4,
+        "feature": "irwin_mean_100km",
+        "category": "Satellite IR (Physical)",
+        "mean_abs_shap": 0.3520178818071293,
+        "pct_contribution": 10.901022898682351
+      },
+      {
+        "rank": 5,
+        "feature": "era5_sst_c",
+        "category": "ERA5",
+        "mean_abs_shap": 0.3030361831961545,
+        "pct_contribution": 9.384194789174137
+      },
+      {
+        "rank": 6,
+        "feature": "sat_emb_pc1",
+        "category": "Satellite CNN (OOF)",
+        "mean_abs_shap": 0.2532810206417141,
+        "pct_contribution": 7.843414634628497
+      },
+      {
+        "rank": 7,
+        "feature": "dv_past_6h",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.1875957161044763,
+        "pct_contribution": 5.809321919816726
+      },
+      {
+        "rank": 8,
+        "feature": "DIST2LAND",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.1533656067106713,
+        "pct_contribution": 4.74930984199076
+      },
+      {
+        "rank": 9,
+        "feature": "LAT",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.13264209943680896,
+        "pct_contribution": 4.107559979246122
+      },
+      {
+        "rank": 10,
+        "feature": "USA_PRES",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.12954472111403315,
+        "pct_contribution": 4.011642715472115
+      },
+      {
+        "rank": 11,
+        "feature": "LON",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.11096256107715574,
+        "pct_contribution": 3.4362044706048676
+      },
+      {
+        "rank": 12,
+        "feature": "sat_cnn_logit",
+        "category": "Satellite CNN (OOF)",
+        "mean_abs_shap": 0.10634413323009141,
+        "pct_contribution": 3.2931844982719145
+      },
+      {
+        "rank": 13,
+        "feature": "irwin_min_100km",
+        "category": "Satellite IR (Physical)",
+        "mean_abs_shap": 0.09697341990631303,
+        "pct_contribution": 3.0029993520086227
+      },
+      {
+        "rank": 14,
+        "feature": "irwin_azimuthal_sym_200km",
+        "category": "Satellite IR (Physical)",
+        "mean_abs_shap": 0.05751694570406839,
+        "pct_contribution": 1.7811411709074736
+      },
+      {
+        "rank": 15,
+        "feature": "era5_rh_700",
+        "category": "ERA5",
+        "mean_abs_shap": 0.05126679523039555,
+        "pct_contribution": 1.5875912492843214
+      },
+      {
+        "rank": 16,
+        "feature": "STORM_DIR",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.04681191790541912,
+        "pct_contribution": 1.449635985531566
+      },
+      {
+        "rank": 17,
+        "feature": "month",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.020883252163848905,
+        "pct_contribution": 0.6466967213949759
+      },
+      {
+        "rank": 18,
+        "feature": "era5_sst_anom",
+        "category": "ERA5",
+        "mean_abs_shap": 0.0207358688782467,
+        "pct_contribution": 0.6421326675378682
+      },
+      {
+        "rank": 19,
+        "feature": "sat_emb_pc4",
+        "category": "Satellite CNN (OOF)",
+        "mean_abs_shap": 0.018504422303812215,
+        "pct_contribution": 0.5730309216827406
+      },
+      {
+        "rank": 20,
+        "feature": "irwin_pct_cold_210K_200km",
+        "category": "Satellite IR (Physical)",
+        "mean_abs_shap": 0.01831898913601824,
+        "pct_contribution": 0.5672885679195734
+      },
+      {
+        "rank": 21,
+        "feature": "abs_lat",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.017337515927832184,
+        "pct_contribution": 0.5368950496643233
+      },
+      {
+        "rank": 22,
+        "feature": "sat_emb_pc2",
+        "category": "Satellite CNN (OOF)",
+        "mean_abs_shap": 0.012923381545551421,
+        "pct_contribution": 0.40020148247370024
+      },
+      {
+        "rank": 23,
+        "feature": "STORM_SPEED",
+        "category": "Track/Motion",
+        "mean_abs_shap": 0.010776197204097641,
+        "pct_contribution": 0.333709105570233
+      },
+      {
+        "rank": 24,
+        "feature": "sat_emb_pc3",
+        "category": "Satellite CNN (OOF)",
+        "mean_abs_shap": 0.009199459944300865,
+        "pct_contribution": 0.2848819014349963
+      }
+    ]
+  }
+}

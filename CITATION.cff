@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Physics-Informed Multimodal Machine Learning and Cross-Basin Generalization for Tropical Cyclone Rapid Intensification (1980–2026)"
+message: "If you use this codebase, feature pipeline, or benchmark in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Author"
+    given-names: "First"
+    affiliation: "Replace with your name, affiliation, and ORCID before Zenodo minting"
+license: MIT
+keywords:
+  - tropical cyclones
+  - rapid intensification
+  - physics-informed machine learning
+  - ERA5
+  - GridSat-B1
+  - TC PRIMED
+  - SHIPS
+  - cross-basin generalization
+version: "1.0.0"
+date-released: "2026-11-27"

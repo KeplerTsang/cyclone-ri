@@ -1,0 +1,36 @@
+# Data & binary checkpoints (downloadable/reproducible via scripts/)
+checkpoints/
+data/
+logs/
+catboost_info/
+
+# Large scientific / model artifacts
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.nc
+*.nc4
+*.zarr/
+*.db
+*.sqlite
+*.cbm
+*.ubj
+*.zip
+
+# Legacy exploratory figures (final publication figures live in results/figures_paper/ & paper/figures/)
+results/figures/
+results/figures_v3/
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+{
+  "arch": "resnet34_11ch_shear_coord_dualhead",
+  "basins": [
+    "EP"
+  ],
+  "device": "cuda",
+  "oof_pr_auc": 0.2527867727070718,
+  "oof_roc_auc": 0.8334047980143277,
+  "test_pr_auc": 0.2548786503713898,
+  "test_roc_auc": 0.8255158309845669,
+  "test_dv24_mae_kt": 11.321837425231934,
+  "elapsed_total_min": 27.88,
+  "folds": [
+    {
+      "fold": 0,
+      "val_pr_auc": 0.34338779453872775,
+      "val_roc_auc": 0.8572511383008566,
+      "elapsed_sec": 349.1
+    },
+    {
+      "fold": 1,
+      "val_pr_auc": 0.19623148508509236,
+      "val_roc_auc": 0.819574094159385,
+      "elapsed_sec": 200.4
+    },
+    {
+      "fold": 2,
+      "val_pr_auc": 0.22693921079086807,
+      "val_roc_auc": 0.8310734916559692,
+      "elapsed_sec": 341.1
+    },
+    {
+      "fold": 3,
+      "val_pr_auc": 0.33878550529449086,
+      "val_roc_auc": 0.8520842895842896,
+      "elapsed_sec": 382.1
+    },
+    {
+      "fold": 4,
+      "val_pr_auc": 0.24840728872522283,
+      "val_roc_auc": 0.81659888937668,
+      "elapsed_sec": 360.1
+    }
+  ]
+}

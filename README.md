@@ -1,3 +1,6 @@
+[![Preprint DOI](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.24617716-blue)](https://doi.org/10.5281/zenodo.24617716)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24617244.svg)](https://doi.org/10.5281/zenodo.24617244)
+
 # Physics-Informed Multimodal Machine Learning for Tropical Cyclone Rapid Intensification (1980–2026)
 
 A strictly leakage-free, 47-year (`1980–2026`) **three-basin** (`WP × NA × EP`, `76,607` synoptic fixes) predictability benchmark for tropical cyclone **Rapid Intensification (RI; $\Delta V_{24} \ge 30\text{ kt}$)** fusing:
